@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Revolt of 1857</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			:root {
+				--ink: #0b1e33;
+				--ink-2: #122a45;
+				--paper: #fbf7ec;
+				--paper-2: #f3ecda;
+				--gold: #c9a227;
+				--gold-2: #e8c766;
+				--teal: #2e6171;
+				--text: #1c2b3a;
+				--muted: #5b6b7a;
+				--hl-y: #f1b400;
+				--hl-b: #1f6fb2;
+				--hl-g: #1e8449;
+				--hl-r: #b03a2e;
+				--trap-bg: #fdedec;
+				--trap-bd: #c0392b;
+				--ctx-bg: #eaf2f6;
+				--ctx-bd: #2e6171;
+				--tbl-head-blue: #1a5276;
+				--tbl-head-red: #7b241c;
+				--tbl-head-green: #145a32;
+				--tbl-head-purple: #5b2c6f;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			html {
+				scroll-behavior: smooth;
+			}
+			body {
+				margin: 0;
+				background: var(--ink);
+				color: var(--text);
+				font-family: "Source Sans 3", sans-serif;
+				font-size: 17.5px;
+				display: flex;
+				min-height: 100vh;
+			}
+			::selection {
+				background: var(--gold-2);
+				color: var(--ink);
+			}
+
+			#sidebar {
+				width: 290px;
+				flex-shrink: 0;
+				background: linear-gradient(
+					180deg,
+					var(--ink) 0%,
+					var(--ink-2) 100%
+				);
+				color: #dce6ee;
+				position: fixed;
+				top: 0;
+				left: 0;
+				bottom: 0;
+				overflow-y: auto;
+				padding: 28px 0 40px;
+				border-right: 1px solid rgba(201, 162, 39, 0.25);
+				z-index: 50;
+			}
+			#sidebar::-webkit-scrollbar {
+				width: 6px;
+			}
+			#sidebar::-webkit-scrollbar-thumb {
+				background: rgba(201, 162, 39, 0.4);
+				border-radius: 3px;
+			}
+
+			.brand {
+				padding: 0 24px 22px;
+				border-bottom: 1px solid rgba(201, 162, 39, 0.25);
+				margin-bottom: 14px;
+			}
+			.brand .stamp {
+				width: 46px;
+				height: 46px;
+				border-radius: 50%;
+				border: 2px solid var(--gold);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-family: "Playfair Display", serif;
+				font-weight: 800;
+				color: var(--gold-2);
+				font-size: 13px;
+				letter-spacing: 0.5px;
+				margin-bottom: 10px;
+			}
+			.brand h1 {
+				font-family: "Playfair Display", serif;
+				font-size: 19px;
+				line-height: 1.3;
+				margin: 0 0 4px;
+				font-weight: 700;
+				color: #f4efe1;
+			}
+			.brand p {
+				margin: 0;
+				font-size: 12px;
+				letter-spacing: 0.09em;
+				text-transform: uppercase;
+				color: var(--gold-2);
+				font-family: "IBM Plex Mono", monospace;
+			}
+
+			nav.toc {
+				padding: 6px 10px;
+			}
+			nav.toc a {
+				display: flex;
+				align-items: baseline;
+				gap: 10px;
+				padding: 10px 14px;
+				margin: 1px 0;
+				border-radius: 6px;
+				color: #b7c6d3;
+				text-decoration: none;
+				font-size: 13.6px;
+				font-weight: 500;
+				border-left: 3px solid transparent;
+				transition:
+					background 0.15s,
+					color 0.15s,
+					border-color 0.15s;
+			}
+			nav.toc a .num {
+				font-family: "IBM Plex Mono", monospace;
+				font-size: 11px;
+				color: var(--gold);
+				flex-shrink: 0;
+				width: 20px;
+			}
+			nav.toc a:hover {
+				background: rgba(201, 162, 39, 0.1);
+				color: #f4efe1;
+			}
+			nav.toc a.active {
+				background: rgba(201, 162, 39, 0.16);
+				color: #f8f1dd;
+				border-left-color: var(--gold);
+				font-weight: 600;
+			}
+
+			.legend-box {
+				margin: 20px 16px 0;
+				padding: 14px 14px 16px;
+				background: rgba(255, 255, 255, 0.04);
+				border: 1px solid rgba(201, 162, 39, 0.22);
+				border-radius: 8px;
+			}
+			.legend-box h3 {
+				margin: 0 0 10px;
+				font-size: 10.5px;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+				color: var(--gold-2);
+				font-family: "IBM Plex Mono", monospace;
+				font-weight: 500;
+			}
+			.legend-row {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				margin-bottom: 7px;
+				font-size: 12.5px;
+				color: #cbd6df;
+			}
+			.legend-swatch {
+				width: 14px;
+				height: 14px;
+				border-radius: 3px;
+				flex-shrink: 0;
+			}
+
+			#main {
+				margin-left: 290px;
+				flex: 1;
+				padding: 0;
+				background: var(--ink);
+			}
+			.cover {
+				padding: 74px 64px 56px;
+				background:
+					radial-gradient(
+						circle at 85% 20%,
+						rgba(201, 162, 39, 0.1),
+						transparent 45%
+					),
+					linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+				color: #efe9d8;
+				border-bottom: 4px double rgba(201, 162, 39, 0.4);
+			}
+			.cover .eyebrow {
+				font-family: "IBM Plex Mono", monospace;
+				letter-spacing: 0.18em;
+				text-transform: uppercase;
+				font-size: 12.5px;
+				color: var(--gold-2);
+				margin-bottom: 16px;
+			}
+			.cover h1 {
+				font-family: "Playfair Display", serif;
+				font-weight: 800;
+				font-size: clamp(32px, 4.2vw, 50px);
+				line-height: 1.12;
+				margin: 0 0 16px;
+				max-width: 820px;
+			}
+			.cover p.sub {
+				font-size: 17px;
+				color: #c9d2db;
+				max-width: 660px;
+				line-height: 1.7;
+				margin: 0 0 22px;
+			}
+			.cover .tags {
+				display: flex;
+				gap: 10px;
+				flex-wrap: wrap;
+			}
+			.cover .tag {
+				font-family: "IBM Plex Mono", monospace;
+				font-size: 12px;
+				color: var(--gold-2);
+				border: 1px solid rgba(201, 162, 39, 0.45);
+				padding: 5px 12px;
+				border-radius: 20px;
+				background: rgba(201, 162, 39, 0.06);
+			}
+
+			.chapters {
+				background: var(--paper);
+				padding: 10px 0 90px;
+			}
+			.chapter {
+				max-width: 940px;
+				margin: 0 auto;
+				padding: 56px 48px 8px;
+				border-bottom: 1px solid rgba(28, 43, 58, 0.1);
+				scroll-margin-top: 14px;
+			}
+			.chapter:last-child {
+				border-bottom: none;
+			}
+
+			.chapter-head {
+				display: flex;
+				align-items: center;
+				gap: 18px;
+				margin-bottom: 6px;
+			}
+			.chapter-head .seal {
+				width: 52px;
+				height: 52px;
+				border-radius: 50%;
+				background: var(--ink);
+				color: var(--gold-2);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-family: "Playfair Display", serif;
+				font-weight: 700;
+				font-size: 19px;
+				border: 2px solid var(--gold);
+				flex-shrink: 0;
+			}
+			.chapter-head h2 {
+				font-family: "Playfair Display", serif;
+				font-size: clamp(23px, 2.8vw, 30px);
+				margin: 0;
+				color: var(--ink);
+				font-weight: 700;
+				line-height: 1.25;
+			}
+			.chapter-sub {
+				font-family: "IBM Plex Mono", monospace;
+				font-size: 12px;
+				color: var(--muted);
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				margin: 6px 0 26px 70px;
+			}
+
+			.event {
+				margin: 0 0 28px;
+				padding-left: 18px;
+				border-left: 3px solid var(--teal);
+			}
+			.event.upcoming {
+				border-left: 3px solid var(--gold);
+			}
+			.event h3 {
+				font-family: "Playfair Display", serif;
+				font-size: 19px;
+				margin: 0 0 6px;
+				color: var(--ink);
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				flex-wrap: wrap;
+			}
+			.datebox {
+				font-family: "IBM Plex Mono", monospace;
+				font-size: 13px;
+				color: var(--teal);
+				font-weight: 600;
+				margin-bottom: 10px;
+				display: block;
+			}
+			.event p {
+				margin: 0 0 12px;
+				line-height: 1.85;
+				font-size: 16.5px;
+			}
+			.event ul {
+				margin: 8px 0 12px;
+				padding-left: 22px;
+			}
+			.event li {
+				margin-bottom: 11px;
+				line-height: 1.8;
+				font-size: 16.5px;
+			}
+			.event ul ul {
+				margin-top: 6px;
+			}
+
+			mark {
+				padding: 0.15em 0.42em;
+				border-radius: 4px;
+				font-weight: 700;
+				color: #fff;
+				box-decoration-break: clone;
+				-webkit-box-decoration-break: clone;
+			}
+			.y {
+				background: var(--hl-y);
+				color: #1c1200;
+			}
+			.b {
+				background: var(--hl-b);
+			}
+			.g {
+				background: var(--hl-g);
+			}
+			.r {
+				background: var(--hl-r);
+			}
+
+			.trap {
+				background: var(--trap-bg);
+				border: 1px solid rgba(192, 57, 43, 0.35);
+				border-left: 5px solid var(--trap-bd);
+				padding: 14px 18px;
+				border-radius: 6px;
+				margin: 16px 0 20px;
+				font-size: 16px;
+				line-height: 1.8;
+			}
+			.trap .lbl {
+				font-family: "IBM Plex Mono", monospace;
+				font-size: 11px;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: var(--trap-bd);
+				font-weight: 700;
+				display: block;
+				margin-bottom: 6px;
+			}
+			.trap ul {
+				margin: 6px 0 0;
+				padding-left: 20px;
+			}
+			.trap li {
+				margin-bottom: 8px;
+			}
+
+			.ctx {
+				background: var(--ctx-bg);
+				border: 1px solid rgba(46, 97, 113, 0.35);
+				border-left: 5px solid var(--ctx-bd);
+				padding: 14px 18px;
+				border-radius: 6px;
+				margin: 16px 0 20px;
+				font-size: 16px;
+				line-height: 1.8;
+			}
+			.ctx .lbl {
+				font-family: "IBM Plex Mono", monospace;
+				font-size: 11px;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: var(--ctx-bd);
+				font-weight: 700;
+				display: block;
+				margin-bottom: 6px;
+			}
+			.ctx ul {
+				margin: 6px 0 0;
+				padding-left: 20px;
+			}
+			.ctx li {
+				margin-bottom: 8px;
+			}
+
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				margin: 16px 0 26px;
+				font-size: 15.5px;
+			}
+			caption {
+				text-align: left;
+				font-family: "IBM Plex Mono", monospace;
+				font-size: 11.5px;
+				color: var(--muted);
+				margin-bottom: 7px;
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+			}
+			th,
+			td {
+				padding: 11px 13px;
+				text-align: left;
+				border-bottom: 1px solid rgba(28, 43, 58, 0.1);
+				vertical-align: top;
+				line-height: 1.6;
+			}
+			thead.blue th {
+				background: var(--tbl-head-blue);
+				color: #f4efe1;
+				font-weight: 600;
+				font-size: 13px;
+				text-transform: uppercase;
+				letter-spacing: 0.03em;
+			}
+			thead.red th {
+				background: var(--tbl-head-red);
+				color: #f4efe1;
+				font-weight: 600;
+				font-size: 13px;
+				text-transform: uppercase;
+				letter-spacing: 0.03em;
+			}
+			thead.green th {
+				background: var(--tbl-head-green);
+				color: #f4efe1;
+				font-weight: 600;
+				font-size: 13px;
+				text-transform: uppercase;
+				letter-spacing: 0.03em;
+			}
+			thead.purple th {
+				background: var(--tbl-head-purple);
+				color: #f4efe1;
+				font-weight: 600;
+				font-size: 13px;
+				text-transform: uppercase;
+				letter-spacing: 0.03em;
+			}
+			tbody tr:nth-child(even) {
+				background: var(--paper-2);
+			}
+
+			.factbox {
+				background: var(--paper-2);
+				border: 1px solid rgba(28, 43, 58, 0.12);
+				border-radius: 8px;
+				padding: 18px 20px;
+				margin: 18px 0 24px;
+			}
+			.factbox .lbl {
+				font-family: "IBM Plex Mono", monospace;
+				font-size: 11px;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: var(--teal);
+				font-weight: 700;
+				display: block;
+				margin-bottom: 10px;
+			}
+			.factbox dl {
+				margin: 0;
+				display: grid;
+				grid-template-columns: auto 1fr;
+				gap: 8px 18px;
+			}
+			.factbox dt {
+				font-weight: 700;
+				font-size: 15px;
+				color: var(--ink);
+				white-space: nowrap;
+			}
+			.factbox dd {
+				margin: 0;
+				font-size: 15.5px;
+				line-height: 1.7;
+			}
+
+			.country-block {
+				margin: 26px 0 6px;
+				padding-top: 20px;
+				border-top: 1px dashed rgba(28, 43, 58, 0.2);
+			}
+			.country-block h4 {
+				font-family: "Playfair Display", serif;
+				font-size: 18px;
+				margin: 0 0 14px;
+				color: var(--teal);
+				display: flex;
+				align-items: center;
+				gap: 8px;
+			}
+			.country-block h4::before {
+				content: "✦";
+				color: var(--gold);
+				font-size: 14px;
+			}
+
+			.part-divider {
+				max-width: 940px;
+				margin: 0 auto;
+				padding: 40px 48px 0;
+			}
+			.part-divider .plabel {
+				font-family: "IBM Plex Mono", monospace;
+				font-size: 12.5px;
+				letter-spacing: 0.18em;
+				text-transform: uppercase;
+				color: var(--gold);
+				background: var(--ink);
+				display: inline-block;
+				padding: 8px 18px;
+				border-radius: 20px;
+			}
+			.part-divider .ptitle {
+				font-family: "Playfair Display", serif;
+				font-weight: 700;
+				font-size: 27px;
+				color: var(--ink);
+				margin: 14px 0 2px;
+			}
+			.part-divider .pdesc {
+				color: var(--muted);
+				font-size: 15px;
+				margin: 0 0 6px;
+			}
+			@media (max-width: 880px) {
+				.part-divider {
+					padding: 30px 22px 0;
+				}
+			}
+
+			.note {
+				font-size: 14px;
+				color: var(--muted);
+				font-style: italic;
+				margin: 8px 0 16px;
+			}
+
+			.footer {
+				max-width: 940px;
+				margin: 0 auto;
+				padding: 40px 48px 70px;
+				color: var(--muted);
+				font-size: 13px;
+				font-family: "IBM Plex Mono", monospace;
+				text-align: center;
+			}
+
+			@media (max-width: 880px) {
+				#sidebar {
+					position: fixed;
+					left: 0;
+					top: 0;
+					bottom: 0;
+					width: 260px;
+					transform: translateX(-100%);
+					transition: transform 0.25s ease;
+				}
+				#sidebar.open {
+					transform: translateX(0);
+				}
+				#main {
+					margin-left: 0;
+				}
+				.chapter {
+					padding: 44px 22px 8px;
+				}
+				.cover {
+					padding: 58px 22px 42px;
+				}
+				.chapter-sub {
+					margin-left: 0;
+					margin-top: 2px;
+				}
+				.chapter-head {
+					gap: 12px;
+				}
+				body {
+					font-size: 16.5px;
+				}
+			}
+			#menu-btn {
+				display: none;
+				position: fixed;
+				top: 16px;
+				left: 16px;
+				z-index: 60;
+				width: 44px;
+				height: 44px;
+				border-radius: 50%;
+				background: var(--ink);
+				border: 2px solid var(--gold);
+				color: var(--gold-2);
+				font-size: 18px;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+			}
+			@media (max-width: 880px) {
+				#menu-btn {
+					display: flex;
+				}
+			}
+			/* ============ MASTER DATE TABLE ============ */
+			.master-section {
+				background: #212121;
+				color: #ececec;
+				padding: 70px 48px 80px;
+				border-top: 1px solid #3a3a3a;
+			}
+			.master-inner {
+				max-width: 1180px;
+				margin: 0 auto;
+			}
+			.master-section .master-eyebrow {
+				font-family: "IBM Plex Mono", monospace;
+				font-size: 11.5px;
+				text-transform: uppercase;
+				letter-spacing: 0.12em;
+				color: #a8a8a8;
+				margin-bottom: 10px;
+			}
+			.master-section h2 {
+				font-family: "Playfair Display", serif;
+				font-size: clamp(26px, 3vw, 34px);
+				color: #f5f5f5;
+				margin: 0 0 8px;
+				line-height: 1.25;
+			}
+			.master-section .master-sub {
+				color: #b8b8b8;
+				font-size: 15px;
+				line-height: 1.7;
+				margin: 0 0 24px;
+			}
+			.master-table-wrap {
+				overflow-x: auto;
+				border: 1px solid #3d3d3d;
+				border-radius: 8px;
+				background: #212121;
+			}
+			.master-table {
+				width: 100%;
+				min-width: 760px;
+				margin: 0;
+				border-collapse: collapse;
+				font-size: 15px;
+				color: #e8e8e8;
+			}
+			.master-table th,
+			.master-table td {
+				padding: 12px 14px;
+				text-align: left;
+				vertical-align: top;
+				border-bottom: 1px solid #3a3a3a;
+				line-height: 1.6;
+			}
+			.master-table thead th {
+				background: #2f2f2f;
+				color: #f5f5f5;
+				font-family: "IBM Plex Mono", monospace;
+				font-size: 12px;
+				font-weight: 600;
+				text-transform: uppercase;
+				letter-spacing: 0.04em;
+				position: sticky;
+				top: 0;
+				z-index: 2;
+			}
+			.master-table tbody tr:nth-child(even) {
+				background: #292929;
+			}
+			.master-table tbody tr:hover {
+				background: #333333;
+			}
+			.master-table tbody tr:last-child td {
+				border-bottom: none;
+			}
+			.master-table td:first-child {
+				width: 150px;
+				color: #f0f0f0;
+				font-family: "IBM Plex Mono", monospace;
+				font-weight: 600;
+				white-space: nowrap;
+			}
+			.master-table td:nth-child(2) {
+				color: #f0f0f0;
+				font-weight: 600;
+			}
+			.master-table td:nth-child(3) {
+				color: #bdbdbd;
+			}
+			.master-table .must {
+				display: inline-block;
+				margin-left: 7px;
+				padding: 2px 7px;
+				border: 1px solid #666;
+				border-radius: 10px;
+				color: #d7d7d7;
+				font-family: "IBM Plex Mono", monospace;
+				font-size: 9px;
+				font-weight: 500;
+				letter-spacing: 0.05em;
+				text-transform: uppercase;
+			}
+			@media (max-width: 880px) {
+				.master-section {
+					padding: 52px 22px 60px;
+				}
+			}
+
+			td,th{line-height:1.95!important}td mark{padding:.12em .4em}
+		</style>
+	</head>
+	<body>
+		<button id="menu-btn" aria-label="Toggle chapter index">☰</button>
+		<aside id="sidebar"><div class="brand"><div class="stamp">1857</div><h1>Revolt of 1857</h1><p>Modern India · BPSC Dossier</p></div><nav class="toc" id="toc"></nav>
+		<div class="legend-box"><h3>Marker Key</h3>
+		<div class="legend-row"><span class="legend-swatch" style="background:var(--hl-y)"></span>Core concept / policy</div>
+		<div class="legend-row"><span class="legend-swatch" style="background:var(--hl-b)"></span>Hard fact / date / number</div>
+		<div class="legend-row"><span class="legend-swatch" style="background:var(--hl-g)"></span>Person / place / institution</div>
+		<div class="legend-row"><span class="legend-swatch" style="background:var(--hl-r)"></span>MCQ trap / confusion</div>
+		<div class="legend-row"><span class="legend-swatch" style="background:var(--ctx-bg);border:1px solid var(--ctx-bd)"></span>Context box</div></div></aside>
+		<div id="main"><section class="cover"><div class="eyebrow">Case File · Cartridge to Proclamation</div><h1>Revolt of 1857 — causes, centres, leaders, failure and aftermath.</h1><p class="sub">Theory book fused with every fact from Ghatnachakra PYQ explanations, arranged topic-wise; conflicting sources are flagged in red trap boxes with the correct fact used.</p></section><div class="chapters"><section class="chapter" id="ch1" data-title="Pre-1857 Uprisings"><div class="chapter-head"><div class="seal">1</div><h2>Pre-1857 Uprisings</h2></div><div class="chapter-sub">Resentment before the great revolt</div><div class="event"><h3>Forms of Indian resentment</h3><ul><li>Indian resentment against the Company showed itself in many ways long before 1857 (70th BPSC Re 2024).</li><li><mark class="y">Religio-political violence</mark>.</li><li><mark class="y">Tribal movements</mark>.</li><li><mark class="y">Peasant rebellions</mark>.</li><li><mark class="y">Agrarian riots</mark>.</li></ul></div><div class="event"><h3>Notable incidents before 1857</h3><ul><li><mark class="b">Vellore Mutiny (1806)</mark> — sepoy mutiny.</li><li><mark class="b">Bareilly Rising (1816)</mark>.</li><li><mark class="b">Barrackpore Mutiny (1824)</mark>.</li><li><mark class="b">Kol Insurrection (1831–32)</mark> — tribal rising.</li><li><mark class="b">Santhal Rising (1855–56)</mark> — the last big tribal rising just before 1857.</li></ul></div><div class="event"><h3>Others who rebelled against Company control</h3><ul><li><mark class="g">Raja of Vijayanagaram</mark>, <mark class="g">Polygars of Tamil Nadu</mark> and <mark class="g">Diwan Velu Thampi of Travancore</mark> all rebelled against Company control over them (BPSC 2018).</li><li>The <mark class="g">Nizam of Hyderabad</mark> did <mark class="r">not</mark> rebel — he stayed a Company ally and even helped the British in 1857.</li></ul></div><div class="trap"><span class="lbl">MCQ Trap · who did not rebel against the Company</span><ul><li>BPSC 2018 key: <mark class="r">Nizam of Hyderabad</mark>.</li></ul></div></section>
+<section class="chapter" id="ch2" data-title="Causes of the Revolt of 1857"><div class="chapter-head"><div class="seal">2</div><h2>Causes of the Revolt of 1857</h2></div><div class="chapter-sub">Economic · Political · Administrative · Socio-religious · Sepoy · External</div><div class="event"><h3>Economic causes</h3><ul><li><mark class="g">Peasantry</mark> — heavy taxes, debt, eviction, poverty.</li><li><mark class="g">Artisans</mark> — loss of patronage, decline of handicrafts.</li><li><mark class="g">Trade and industry</mark> — high tariffs, collapsed exports.</li><li><mark class="g">Zamindars</mark> — loss of estates, especially in <mark class="g">Awadh</mark>.</li><li><mark class="g">Kunwar Singh</mark>, zamindar of <mark class="g">Jagdishpur</mark>, lost his zamindari through British policy and so joined the revolt (43rd BPSC 1999).</li></ul></div><div class="event"><h3>Political causes</h3><ul><li><mark class="y">Subsidiary Alliance (1798)</mark>.</li><li><mark class="y">Doctrine of Lapse (1848)</mark> — see the annexation table below.</li><li><mark class="y">Effective British control</mark> weakened native rulers.</li><li><mark class="g">Mughals</mark> — humiliation.</li><li><mark class="y">Pax Britannica</mark> — disbanded military groups, leaving them without livelihood.</li></ul></div><table><caption>Annexations — Doctrine of Lapse and others</caption><thead class="blue"><tr><th>State</th><th>Year and ground</th></tr></thead><tbody><tr><td><mark class='g'>Satara</mark></td><td><mark class='b'>1848</mark></td></tr><tr><td><mark class='g'>Jaitpur and Sambalpur</mark></td><td><mark class='b'>1849</mark></td></tr><tr><td><mark class='g'>Udaipur</mark></td><td><mark class='b'>1852</mark></td></tr><tr><td><mark class='g'>Jhansi</mark></td><td><mark class='b'>1853</mark> in the 63rd BPSC list; <mark class='b'>1854</mark> elsewhere (see trap)</td></tr><tr><td><mark class='g'>Nagpur</mark></td><td><mark class='b'>1854</mark></td></tr><tr><td><mark class='g'>Awadh</mark></td><td><mark class='b'>1856</mark> — annexed on the charge of <mark class='y'>maladministration</mark>, not by Lapse</td></tr><tr><td><mark class='g'>Sindh</mark></td><td><mark class='b'>1843</mark> — annexed by <mark class='g'>Charles Napier</mark></td></tr></tbody></table><div class="trap"><span class="lbl">Source conflict · Jhansi annexation year</span><ul><li>63rd BPSC theory lists Jhansi under Lapse in <mark class="b">1853</mark>.</li><li>The theory book and UPPCS 2024 say Gangadhar Rao died in <mark class="b">1853</mark> and Jhansi was annexed in <mark class="b">1854</mark>.</li><li><mark class="r">Correct fact used:</mark> death 1853, annexation 1854 (the adopted heir <mark class="g">Damodar Rao</mark> was refused recognition).</li></ul></div><div class="event"><h3>Administrative causes</h3><ul><li><mark class="y">Corruption</mark> in police, courts and revenue.</li><li><mark class="y">Alien rule</mark>.</li><li>The <mark class="g">aristocracy</mark> was denied high posts.</li></ul></div><div class="event"><h3>Socio-religious causes</h3><ul><li>Reforms: <mark class="b">Sati abolition (1829)</mark> and <mark class="b">widow remarriage (1856)</mark>.</li><li><mark class="y">Missionary activity</mark> — efforts to spread Christianity were seen as interference in religion.</li><li><mark class="y">Cultural insensitivity</mark> — bone dust in flour; beef and pig-fat cartridges.</li></ul></div><div class="event"><h3>Sepoy discontent</h3><ul><li><mark class="y">General Service Enlistment Act (1856)</mark> — caste violation.</li><li>Order to travel by ship — a Hindu was believed to lose religious status by sea travel (BPSC 2018).</li><li><mark class="y">Racial discrimination</mark> and lower pay.</li><li>Loss of <mark class="g">Awadh</mark> (1856).</li><li>Stoppage of <mark class="y">Bhatta/Batta</mark> (foreign-service allowance) when serving in <mark class="g">Sindh and Punjab</mark> (BPSC 2018).</li><li>Rumours of animal fat in the new Enfield cartridges.</li></ul></div><div class="event"><h3>External influences</h3><ul><li><mark class="b">Afghan War (1838–42)</mark>.</li><li><mark class="b">Punjab Wars (1845–49)</mark>.</li><li><mark class="b">Crimean War (1854–56)</mark>.</li><li>Together they undermined the myth of British invincibility.</li></ul></div><div class="ctx"><span class="lbl">Context — main cause vs immediate cause vs spark</span><ul><li><mark class="y">Anglo-Indian historians</mark>: soldiers' discontent and the fat cartridges were the main cause.</li><li><mark class="y">Modern historians</mark>: the cartridges were only a <mark class="y">spark</mark>; the explosives had been piling up through political, social, religious and economic discontent against exploitative British rule.</li><li>Theory book image: the revolt was the sudden outflow of all Indian dissent, like an explosion in a volcano.</li><li>UPPCS 1990 key: the <mark class="y">main cause</mark> was the <mark class="y">policy of the British Empire</mark>.</li><li>RAS/RTS 1993 key: the <mark class="y">immediate cause</mark> was <mark class="y">suspicion of British interference in religion</mark>.</li><li>UPPCS 1990 explanation: the Bengal Army's native soldiers (‘sepoys’ is the generic term) had their own grievances; the January 1857 cartridge issue insulted Hindu and Muslim practice alike; underlying grievances over taxation and annexation were ignited by the mutineers.</li><li>Within weeks dozens of Army units joined a <mark class="y">peasant army</mark>; the old Muslim and Hindu aristocracy, steadily losing power, also rebelled.</li></ul></div><div class="trap"><span class="lbl">MCQ Trap · BPSC 2018 sepoy-causes odd-one-out</span><ul><li>Causes: officers' efforts to spread Christianity; order to go by ship; stoppage of Bhatta.</li><li><mark class="r">Not a cause:</mark> inefficiency of officers.</li></ul></div></section>
+<section class="chapter" id="ch3" data-title="The Cartridge Controversy"><div class="chapter-head"><div class="seal">3</div><h2>The Cartridge Controversy</h2></div><div class="chapter-sub">The spark — Enfield rifle, December 1856 to April 1857</div><div class="event"><h3>The Enfield rifle</h3><ul><li>In <mark class="b">December 1856</mark> the Company decided to replace the old iron <mark class="g">Brown Bess</mark> (standardised musket) with the new, advanced <mark class="g">Enfield Rifle</mark> (47th BPSC 2005).</li><li><mark class="g">Dum Dum, Ambala and Sialkot</mark> were chosen for training and trials.</li><li>Loading needed an unusual method: the soldier had to <mark class="y">bite off the outer covering of the cartridge</mark> and push it down the muzzle.</li><li>In <mark class="b">January 1857</mark> rumours spread that the cartridges were greased with <mark class="y">cow and pig fat</mark>.</li><li>Soldiers believed it was a deliberate British attempt to destroy their religion — it angered <mark class="y">Hindus (cow)</mark> and <mark class="y">Muslims (pig)</mark> alike.</li><li>This became the <mark class="y">immediate cause</mark> of the revolt.</li></ul></div><div class="event"><h3>First refusals — Berhampore</h3><ul><li><mark class="b">Late February 1857</mark>: the <mark class="g">19th Native Infantry</mark> at <mark class="g">Berhampore</mark> refused cartridge practice — the first sepoys to refuse.</li><li>The regiment was <mark class="b">disbanded</mark>.</li></ul></div><div class="event"><h3>Barrackpore and Mangal Pandey</h3><ul><li><mark class="b">29 March 1857</mark>: soldiers at <mark class="g">Barrackpore</mark> refused the fat-containing cartridges.</li><li><mark class="g">Mangal Pandey</mark>, sepoy of the <mark class="g">34th Bengal Native Infantry</mark>, shot and wounded two officers — <mark class="g">Sergeant-Major James Thornton Hewson</mark> and <mark class="g">Lt. and Adjutant Henry Baugh</mark>.</li><li>Commanding officer at Barrackpore: <mark class="g">Lt.-Gen. Sir John Bennet Hearsey</mark> (UPPSC 2014).</li><li>The British dissolved the <mark class="g">34th Bengal NI</mark> and punished the culprits (Uttarakhand PCS 2002).</li><li>Mangal Pandey was executed on <mark class="b">8 April 1857</mark>.</li></ul></div><div class="trap"><span class="lbl">Source conflicts · Mangal Pandey</span><ul><li>UPPSC 2014 asked his regiment with options 19th, 25th, 49th, 94th NI — <mark class="r">none is correct</mark>; key (*), true answer <mark class="b">34th BNI</mark>. The <mark class="g">19th NI</mark> was the Berhampore regiment.</li><li>Uttarakhand PCS 2025 stem says he was hanged on 29 March — <mark class="r">wrong</mark>: 29 March was the attack, <mark class="b">8 April</mark> the execution. Same question: Statements 1 (Sir Syed's work) and 3 (Hazrat Mahal at Lucknow) are right, 2 and 4 wrong — correct answer <mark class="b">1 and 3</mark> is not in the options (key *).</li><li>Theory 1 says he fired at his sergeant major; the 2002 explanation says the sergeant major's adjutant — he wounded both Hewson and Baugh.</li><li>UPPCS 2010: Mangal Pandey is associated with <mark class="r">Barrackpore</mark>, not Meerut or Delhi.</li></ul></div></section>
+<section class="chapter" id="ch4" data-title="Outbreak at Meerut and Fall of Delhi"><div class="chapter-head"><div class="seal">4</div><h2>Outbreak at Meerut and Fall of Delhi</h2></div><div class="chapter-sub">10 to 12 May 1857</div><div class="event"><h3>Meerut — where it began</h3><ul><li><mark class="b">9 May 1857</mark>: <mark class="b">85</mark> troopers (85 of 90) of the <mark class="g">3rd Bengal Light Cavalry</mark> were imprisoned for refusing cartridges.</li><li><mark class="b">10 May 1857</mark>: the regiment revolted openly — fired on officers, freed the imprisoned comrades from jail, and marched to <mark class="g">Delhi</mark>.</li><li>The Meerut sepoys murdered their British officers and broke open the jail.</li><li>The revolt began as a revolt of the Company's sepoys but eventually won the <mark class="y">participation of the masses</mark>; it was the first expression of organised resistance of its kind (UPPCS Mains 2015).</li><li>UPPCS 2023 adds the <mark class="b">20th regiment</mark> stationed at Meerut as having revolted on 10 May.</li><li><mark class="g">Major-General William Hewitt</mark> had <mark class="b">2,200 European soldiers</mark> but did not try to stop the storm.</li><li>The war began at <mark class="y">Meerut</mark> (UPPCS 1994/1990; 66th BPSC Re 2020 — option Meerut).</li></ul></div><div class="event"><h3>Delhi</h3><ul><li>On <mark class="b">11 May</mark> sepoys proclaimed <mark class="g">Bahadur Shah Zafar</mark> <mark class="y">Emperor of Hindustan</mark> (UPPCS Mains 2015).</li><li>Rebels captured Delhi on <mark class="b">12 May 1857</mark> (theory book); the Delhi sepoys joined them and the city came under rebel control.</li><li><mark class="g">Lt. Gen. George Dobson Percival Willoughby</mark> resisted but was defeated.</li><li>Delhi became the revolt's centre; Bahadur Shah called for a united Indian front.</li><li>He was old and could not give able leadership; the occupation of Delhi was short-lived.</li><li>The first event of the 1857 war (UPPCS Mains 2008) was the <mark class="y">march of sepoys to the Red Fort</mark> — before Nana Saheb (5 June, Kanpur), Hazrat Mahal (30 May, Oudh) or the Rani (June 1857).</li></ul></div><div class="event"><h3>How it spread and how word travelled</h3><ul><li>Delhi's success sensitised many regions; the revolt spread to <mark class="g">Oudh, Rohilkhand and Western Bihar</mark> (UPPCS 1990).</li><li><mark class="b">May 1857</mark>: Battle of <mark class="g">Shamli</mark> between <mark class="g">Haji Imdadullah</mark>'s forces and the British (UPPCS Mains 2015).</li><li>Messages travelled by <mark class="y">chapatis (bread) and lotus flowers</mark>, the symbol of the revolt (MPPCS 1990).</li><li>One school of historians reads this as a wide, well-planned conspiracy — pointing to chapatis and lotus reaching remote North Indian villages, and prophets, hermits and plays in madrasas.</li></ul></div><div class="trap"><span class="lbl">Source conflict · date Delhi fell to rebels</span><ul><li>Theory says <mark class="b">12 May</mark>; UPPCS 2015 says Bahadur Shah was proclaimed on <mark class="b">11 May</mark>. Read: sepoys arrived 10–11 May, emperor proclaimed 11 May, city fully rebel-held by 12 May.</li></ul></div><div class="trap"><span class="lbl">MCQ Trap · regiments</span><ul><li>Meerut — <mark class="r">3rd Bengal Light Cavalry</mark>; Barrackpore — <mark class="r">34th BNI</mark>; Berhampore — <mark class="r">19th NI</mark>.</li></ul></div></section>
+<section class="chapter" id="ch5" data-title="Centres, Leaders and Suppressors"><div class="chapter-head"><div class="seal">5</div><h2>Centres, Leaders and Suppressors</h2></div><div class="chapter-sub">Who led where, and who put it down (66th BPSC)</div><table><caption>Places of revolt — leaders — British suppressors</caption><thead class="blue"><tr><th>Place</th><th>Indian leaders</th><th>British officers</th></tr></thead><tbody><tr><td><mark class='g'>Delhi</mark></td><td><mark class='g'>Bahadur Shah II</mark><br><mark class='g'>Gen. Bakht Khan</mark></td><td><mark class='g'>John Nicholson</mark><br><mark class='g'>Lt. Willoughby</mark><br><mark class='g'>Lt. Hudson</mark></td></tr><tr><td><mark class='g'>Lucknow</mark></td><td><mark class='g'>Begum Hazrat Mahal</mark> (70th BPSC Re)<br>son <mark class='g'>Birjis Qadr</mark><br><mark class='g'>Ahmadullah</mark> (70th BPSC Re)</td><td><mark class='g'>Henry Lawrence</mark><br><mark class='g'>Brig. Inglis</mark><br><mark class='g'>Henry Havelock</mark><br><mark class='g'>James Outram</mark><br><mark class='g'>Sir Colin Campbell</mark></td></tr><tr><td><mark class='g'>Kanpur</mark></td><td><mark class='g'>Nana Saheb</mark><br><mark class='g'>Rao Sahib</mark><br><mark class='g'>Tantia Tope</mark><br><mark class='g'>Azimullah Khan</mark></td><td><mark class='g'>Sir Colin Campbell</mark><br><mark class='g'>Sir Hugh Wheeler</mark></td></tr><tr><td><mark class='g'>Bareilly</mark></td><td><mark class='g'>Khan Bahadur Khan</mark> (70th BPSC Re)</td><td><mark class='g'>Sir Colin Campbell</mark></td></tr><tr><td><mark class='g'>Jhansi</mark></td><td><mark class='g'>Rani Lakshmi Bai</mark></td><td><mark class='g'>Gen. Hugh Rose</mark></td></tr><tr><td><mark class='g'>Gwalior</mark></td><td><mark class='g'>Tantia Tope</mark><br><mark class='g'>Rani Lakshmi Bai</mark></td><td><mark class='g'>Gen. Hugh Rose</mark></td></tr><tr><td><mark class='g'>Banaras</mark></td><td><mark class='g'>Maulvi Liaqat Ali</mark></td><td><mark class='g'>Col. James Neill</mark></td></tr><tr><td><mark class='g'>Bihar</mark></td><td><mark class='g'>Kunwar Singh</mark> (70th BPSC Re)<br><mark class='g'>Amar Singh</mark></td><td><mark class='g'>William Taylor</mark><br><mark class='g'>Maj. Vincent Eyre</mark></td></tr></tbody></table><table><caption>Leaders and places from MCQs</caption><thead class="green"><tr><th>Place</th><th>Leader</th><th>Note</th></tr></thead><tbody><tr><td><mark class='g'>Faizabad</mark></td><td><mark class='g'>Maulavi Ahmadullah Shah</mark></td><td>also tied to Awadh/Lucknow in some keys</td></tr><tr><td><mark class='g'>Allahabad</mark></td><td><mark class='g'>Maulvi Liyaqat Ali</mark></td><td>suppressed by Gen. Neil</td></tr><tr><td><mark class='g'>Assam</mark></td><td><mark class='g'>Maniram Dutt Diwan</mark></td><td>with Kandarpeshwar Singha</td></tr><tr><td><mark class='g'>Auwa (Marwar)</mark></td><td><mark class='g'>Thakur Kushal Singh</mark></td><td>beat British + Jodhpur army</td></tr><tr><td><mark class='g'>Bhopal</mark></td><td><mark class='g'>Nawab Fazil Mohammad Khan</mark></td><td>gave his life</td></tr><tr><td><mark class='g'>Indore</mark></td><td><mark class='g'>Saadat (Ali) Khan</mark></td><td></td></tr><tr><td><mark class='g'>Delhi</mark></td><td><mark class='g'>Nawab Hamid Ali Khan</mark>, <mark class='g'>Begum Zeenat Mahal</mark></td><td>UPRO/ARO 2016; BPSC 2020</td></tr><tr><td><mark class='g'>Sambalpur / Ganjam / Kashmir</mark></td><td>Surendra Sahi / Radhakrishna Dandsena / Gulab Singh</td><td>UPPCS 2018 pairing</td></tr></tbody></table><div class="trap"><span class="lbl">Source conflicts · place–leader matching</span><ul><li>Theory table says ‘Ahmedabad and Banaras — Maulvi Liaqat Ali’; PYQs fix <mark class="b">Liyaqat Ali = Allahabad</mark>. UPPCS 2018: ‘Lucknow — Liyaqat Ali’ is <mark class="r">wrongly matched</mark>.</li><li><mark class="g">Maulvi Ahmadullah</mark>: Faizabad (UPPCS 2010; 70th BPSC Re 2024), but <mark class="b">Awadh</mark> (Chhattisgarh 2014) and <mark class="b">Lucknow</mark> (UPRO/ARO 2016). Use: led from Faizabad/Ayodhya and fought across Awadh.</li><li>UPPCS 2010 key puts <mark class="g">Azimullah Khan</mark> at Kanpur-Fatehpur although he was Nana Saheb's adviser.</li><li>UPPCS 2018 accepts <mark class="b">Kashmir — Gulab Singh</mark> as a correct pair, yet the theory lists the Maharaja of Kashmir among rulers who helped the British.</li></ul></div><div class="trap"><span class="lbl">MCQ Trap · not connected with 1857</span><ul><li><mark class="r">Bhagat Singh</mark> (MPPCS 2000) and <mark class="r">Uddham Singh</mark> (UPPCS 1996, a Punjab revolutionary).</li><li>MPPCS 2000: Saadat Khan fought at Indore — not Azad, Bismil or Makhan Lal Chaturvedi.</li><li>UPPCS Mains 2017: <mark class="r">Col. St. Legar, Lt. Col. Gibbs and Col. Wallace</mark> — none is linked.</li><li>RAS/RTS 2012: <mark class="r">Jaipur</mark> was not a centre; Ajmer, Neemuch and Auwa were.</li><li>IAS 2005 / Uttarakhand Mains 2006: <mark class="r">Chittor</mark> was unaffected; Jhansi, Jagdishpur, Lucknow were.</li><li>BPSC 1996: <mark class="r">Munger</mark> unaffected; Arrah, Danapur, Gaya, Patna, Muzaffarpur, Shahabad were centres.</li></ul></div></section>
+<section class="chapter" id="ch6" data-title="Delhi — Bahadur Shah Zafar and Bakht Khan"><div class="chapter-head"><div class="seal">6</div><h2>Delhi — Bahadur Shah Zafar and Bakht Khan</h2></div><div class="chapter-sub">Symbolic head and real commander</div><div class="event"><h3>Bahadur Shah II (Zafar)</h3><ul><li>Declared symbolic <mark class="y">Emperor of India</mark> by the rebels.</li><li>Made Delhi the centre of the revolt and called for a united front.</li><li>After the fall of Delhi he was <mark class="b">exiled</mark> and the <mark class="b">royal princes executed</mark>.</li></ul></div><div class="event"><h3>General Bakht Khan</h3><ul><li>His abilities soon showed, and the emperor gave him <mark class="y">actual authority</mark> with the title <mark class="y">Saheb-e-Alam Bahadur</mark> (UPRO/ARO 2016 — not Azimullah, Birjis Qadr or Hasan Khan).</li><li>He later <mark class="b">died</mark> in the struggle.</li></ul></div><div class="event"><h3>Others at Delhi</h3><ul><li><mark class="g">Begum Zeenat Mahal</mark> took an active part (BPSC 2020).</li><li><mark class="g">Nawab Hamid Ali Khan</mark> is the Delhi name in UPRO/ARO 2016.</li></ul></div><div class="event"><h3>Recapture of Delhi</h3><ul><li><mark class="b">20 September 1857</mark> (theory 2: 20–21 September) — British retook Delhi.</li><li><mark class="g">Sikhs and Pathans</mark> of Punjab and NWFP helped.</li><li><mark class="g">Brig.-Gen. John Nicholson</mark> was wounded nine days earlier leading the assault and died on <mark class="b">23 September 1857</mark>.</li></ul></div></section>
+<section class="chapter" id="ch7" data-title="Kanpur — Nana Saheb, Tatya Tope and Azimullah"><div class="chapter-head"><div class="seal">7</div><h2>Kanpur — Nana Saheb, Tatya Tope and Azimullah</h2></div><div class="chapter-sub">The Peshwa's revolt</div><div class="event"><h3>Nana Saheb (Nana Dhondhu Pant)</h3><ul><li>Rebel sepoys halted at <mark class="g">Kalyanpur</mark> on <mark class="b">5 June 1857</mark>, returned to Kanpur on <mark class="b">6 June</mark>, and Nana Saheb took their leadership.</li><li>Accepted as <mark class="y">Peshwa</mark> on <mark class="b">5 June</mark> (UPPCS Mains 2008; Lower Sub 2008); R.C. Majumdar records <mark class="b">30 June 1857</mark>.</li><li>Nana revolted on 5 June at Kanpur — not Bareilly (Uttarakhand 2025).</li><li>In <mark class="b">1859</mark>, after Kanpur was retaken, he fled to <mark class="g">Nepal</mark>; his fate is unknown — some say he died there, others that he lived in disguise (Chhattisgarh 2024).</li></ul></div><div class="event"><h3>Tatya Tope</h3><ul><li>Real name <mark class="g">Ramchandra Pandurang Tope</mark>; born <mark class="b">1814</mark> at <mark class="g">Yeola, Maharashtra</mark>, only child of Pandurang and Rukhmabai.</li><li>Raised at <mark class="g">Bithoor</mark>, close to Nana Saheb and ready to die for him; Nana's <mark class="y">commander-in-chief and general military adviser</mark>.</li><li>Led the Gwalior contingent after the British reoccupied Kanpur and forced <mark class="g">Lt.-Gen. Charles Ash Windham</mark> to retreat.</li><li>Later came to the rescue of Rani Lakshmibai; defeated by <mark class="g">General Napier</mark>'s troops.</li><li>Betrayed by his friend <mark class="g">Man Singh</mark> while camping in the forest of <mark class="g">Paron</mark>; captured <mark class="b">7 April 1859</mark>.</li><li>Court verdict <mark class="b">15 April 1859</mark>; hanged <mark class="b">18 April 1859</mark> at <mark class="g">Sipri/Shivpuri</mark> (IAS 2006).</li><li>The only person who witnessed the rebellion from the Kanpur revolt until its end.</li></ul></div><div class="event"><h3>Azimullah Khan and others</h3><ul><li><mark class="g">Azimullah Khan</mark> — adviser and secretary to Nana Saheb, known as <mark class="y">Krantidoot</mark> (Uttarakhand 2012).</li><li><mark class="g">Rao Sahib</mark> — fought with Nana and Tantia.</li><li>British: <mark class="g">Sir Hugh Wheeler</mark> at Kanpur; <mark class="g">Sir Colin Campbell</mark> reoccupied it.</li></ul></div><div class="trap"><span class="lbl">MCQ Trap · Nepal and betrayal</span><ul><li>Escaped to Nepal: <mark class="r">Nana Saheb and Begum Hazrat Mahal</mark> — not Kunwar Singh or Zeenat Mahal (Chhattisgarh 2024).</li><li>Betrayed by a friend and executed: <mark class="r">Tatya Tope</mark> — not Nana Sahib, Kunwar Singh or Khan Bahadur.</li></ul></div></section>
+<section class="chapter" id="ch8" data-title="Awadh — Lucknow, Faizabad and Allahabad"><div class="chapter-head"><div class="seal">8</div><h2>Awadh — Lucknow, Faizabad and Allahabad</h2></div><div class="chapter-sub">The heartland of the revolt</div><div class="event"><h3>Begum Hazrat Mahal</h3><ul><li>Wife of <mark class="g">Wajid Ali Shah</mark>.</li><li>Revolt began at Lucknow under her on <mark class="b">30 May 1857</mark> (4 June in many references).</li><li>She declared her minor son <mark class="g">Birjis Qadr</mark> ruler (Nawab) of Awadh and took all affairs into her hands.</li><li><mark class="g">Colin Campbell</mark>, helped by a <mark class="g">Gurkha regiment</mark>, retook Lucknow on <mark class="b">21 March 1858</mark>.</li><li>She fled to <mark class="g">Nepal</mark> and died there in <mark class="b">1879</mark>.</li></ul></div><div class="event"><h3>Maulavi Ahmadullah Shah</h3><ul><li>Led the revolt from <mark class="g">Faizabad (Ayodhya)</mark>; native of <mark class="g">Chinapattan, Madras</mark>, settled at Faizabad.</li><li>Called on all religions to stand as one and wipe the English out of India.</li><li>British verdict: ‘a man of great abilities, undaunted courage, stern determination and by far the best soldier among the rebels.’</li><li><mark class="b">Rs 50,000</mark> bounty on his head, dead or alive.</li><li>The <mark class="y">bitterest enemy</mark> of the British (45th BPSC 2001 — not Imdadullah, Fazl-i-Haq Khairabadi or Liaquat Ali).</li></ul></div><div class="event"><h3>Maulvi Liyaqat Ali — Allahabad</h3><ul><li>From <mark class="g">Mahgaon, Chail Pargana, Allahabad</mark>; a religious teacher of great courage.</li><li>Seized <mark class="g">Khusro Bagh</mark>, declared India's independence, and made it the sepoys' headquarters.</li><li>Took charge as <mark class="y">Governor of liberated Allahabad</mark>; suppressed by <mark class="g">General Neil</mark> (UPPCS Mains 2015).</li><li><mark class="g">Lord Canning</mark> made Allahabad the <mark class="y">emergency headquarters</mark> in 1857 (UPPCS 2005).</li></ul></div><div class="event"><h3>Scale in Oudh</h3><ul><li><mark class="b">Oudh</mark> supplied the most soldiers — over <mark class="b">75,000</mark> sepoys, one member of each family (UP Lower Sub 2015).</li><li>About <mark class="b">60%</mark> of the Bengal Army came from Oudh and the North-Western Provinces.</li><li>In Awadh over <mark class="b">100,000 civilians</mark> died.</li></ul></div><div class="trap"><span class="lbl">MCQ Trap · dates and deaths</span><ul><li>UPPCS 2023: Lucknow <mark class="b">30 May/4 June</mark>; Meerut 10 May; Barrackpore 29 March; <mark class="r">Jhansi–11 May is wrong</mark> (Jhansi revolted 4 June).</li><li>UPPCS 2008: <mark class="g">Lawrence, Havelock and Neil</mark> died at Lucknow; <mark class="r">Nicholson died at Delhi</mark>.</li><li><mark class="g">Sir Henry Lawrence</mark> ‘of Lucknow’, Chief Commissioner of Oudh, wounded <mark class="b">2 July</mark>, died <mark class="b">4 July 1857</mark> defending the Residency.</li><li><mark class="g">Neill</mark> died September 1857 trying to reach the Residency; <mark class="g">Havelock</mark> died of dysentery in <mark class="b">November 1857</mark>, days after the siege was lifted.</li></ul></div></section>
+<section class="chapter" id="ch9" data-title="Jhansi and Gwalior — Rani Lakshmi Bai"><div class="chapter-head"><div class="seal">9</div><h2>Jhansi and Gwalior — Rani Lakshmi Bai</h2></div><div class="chapter-sub">Manikarnika</div><div class="event"><h3>Early life</h3><ul><li>Born <mark class="g">Manikarnika</mark> on <mark class="b">19 November</mark> at <mark class="g">Kashi/Varanasi (Benaras)</mark> — year <mark class="b">1828</mark> (theory) or <mark class="b">1835</mark> (UPPCS Spl 2008).</li><li>Her father <mark class="g">Moropant</mark> went to the court of King Gangadhar Rao.</li><li>Married at <mark class="b">14</mark> to <mark class="g">Maharaja Gangadhar Rao of Jhansi</mark>, a Maratha ruler — she was his widow.</li></ul></div><div class="event"><h3>Annexation of Jhansi</h3><ul><li>Gangadhar Rao died in <mark class="b">1853</mark> leaving no biological heir; the Rani adopted <mark class="g">Damodar Rao</mark>.</li><li>The British refused to recognise the adoption; <mark class="g">Dalhousie</mark> annexed Jhansi under the <mark class="y">Doctrine of Lapse</mark> in <mark class="b">1854</mark> (UPPCS 2024).</li></ul></div><div class="event"><h3>The revolt and her death</h3><ul><li>Revolt in Jhansi began in <mark class="b">June 1857</mark> (4 June) — sepoys began it; she later took control and led the resistance.</li><li>After Jhansi fell she went to <mark class="g">Gwalior</mark>; <mark class="g">Tatya Tope</mark> came to her rescue.</li><li>She fought her last battle against <mark class="g">General Hugh Rose</mark> and was martyred on <mark class="b">17/18 June 1858</mark> at <mark class="g">Gwalior</mark>.</li><li>Her <mark class="y">samadhi</mark> is at <mark class="g">Gwalior</mark> (MPPCS 2013).</li><li>Rose's tribute: she was the only ‘man’ among the Indian rebels.</li></ul></div><div class="trap"><span class="lbl">Source conflicts · Rani</span><ul><li><mark class="r">Birth year</mark> 1828 vs 1835 — the place (Varanasi) is certain.</li><li>Theory says Gangadhar Rao ‘died in Gwalior’ — <mark class="r">wrong</mark>: he died at Jhansi in 1853; she died at Gwalior.</li><li>Rose's quote: ‘the woman lying here is the only man among the Indian revolutionaries’ (theory) vs ‘Sleeping Beauty is the only man among all Indian rebel leaders’ (MPPCS 1992) — keep the ‘only man’ idea.</li><li>Death place (67th BPSC Re 2022): <mark class="b">Gwalior</mark>, not Lucknow, Kanpur or Jhansi. Last opponent (MPPCS 1992): <mark class="b">Hugh Rose</mark>, not Guff, Neil or Havelock.</li></ul></div></section>
+<section class="chapter" id="ch10" data-title="Bareilly — Khan Bahadur Khan"><div class="chapter-head"><div class="seal">10</div><h2>Bareilly — Khan Bahadur Khan</h2></div><div class="chapter-sub">Rohilkhand</div><div class="event"><h3>Khan Bahadur Khan</h3><ul><li>Led the 1857 revolt at <mark class="g">Bareilly</mark> (UPPCS 1998; UPPCS 2023) — not Nana Saheb, Kunwar Singh, Hazrat Mahal or Maulvi Ahmad Shah.</li><li><mark class="g">Bahadur Shah II</mark> appointed him <mark class="y">Viceroy in Rohilkhand</mark>.</li><li>Raised an army of <mark class="b">40,000</mark> soldiers and fought hard.</li><li>Treated Hindus and Muslims equally and showed able administration.</li><li>Suppressed by <mark class="g">Sir Colin Campbell</mark>; he <mark class="b">died</mark> in the struggle.</li></ul></div></section>
+<section class="chapter" id="ch11" data-title="Bihar — Kunwar Singh and Amar Singh"><div class="chapter-head"><div class="seal">11</div><h2>Bihar — Kunwar Singh and Amar Singh</h2></div><div class="chapter-sub">Jagdishpur, Shahabad</div><div class="event"><h3>Who he was</h3><ul><li><mark class="g">Zamindar of Jagdishpur</mark> in Shahabad (present Bhojpur district); <mark class="y">king of Jagdishpur</mark> (BPSC 1999).</li><li>Nearly <mark class="b">80 years old</mark> in 1857 yet fought with grim determination.</li><li>He lost his zamindari through British policy — hence his role (BPSC 1999: ‘Rajput Kunwar Singh’ led the Patna/Danapur mutiny).</li></ul></div><div class="event"><h3>The campaign</h3><ul><li><mark class="b">25 July 1857</mark>: took command of the sepoys who revolted at <mark class="g">Danapur</mark>.</li><li>Two days later <mark class="b">occupied Arrah</mark>, the district headquarters.</li><li>Bihar's revolt centre was <mark class="g">Jagdishpur</mark> from <mark class="b">15 July 1857 to 20 January 1858</mark>, where he set up his own government.</li><li><mark class="b">August 1857</mark>: <mark class="g">Major Vincent Eyre</mark> relieved Arrah, defeated him and destroyed Jagdishpur.</li><li><mark class="b">December 1857</mark>: reached <mark class="g">Lucknow</mark>; <mark class="b">March 1858</mark>: occupied <mark class="g">Azamgarh</mark> but had to leave; pursued by <mark class="g">Brig. Douglas</mark>.</li><li><mark class="b">23 April 1858</mark>: victory near Jagdishpur over <mark class="g">Captain Le Grand</mark>.</li><li><mark class="b">26 April 1858</mark>: died in his village.</li></ul></div><div class="event"><h3>After Kunwar Singh</h3><ul><li>Brother <mark class="g">Amar Singh</mark> took over and ran a <mark class="y">parallel government in Shahabad</mark>.</li><li><mark class="b">October 1859</mark>: Amar Singh joined rebel leaders in the <mark class="g">Nepal Terai</mark>.</li><li>Bihar's revolt was suppressed by <mark class="g">William Taylor</mark> (Commissioner, Patna) and <mark class="g">Maj. Vincent Eyre</mark>.</li></ul></div><div class="trap"><span class="lbl">MCQ Trap · Bihar</span><ul><li>Joined the rebellion at <mark class="r">Arrah</mark>; BPSC 2018's printed key (b) Patna is <mark class="r">wrong</mark>.</li><li>Bihar leader (BPSC 1995–2020): <mark class="b">Kunwar Singh</mark> — not Amar Singh, Hare Krishna Singh, Shahzada Singh, Namdar Khan, Birsa Munda, Shankar Shah, Tatya Tope, Khan Bahadur or Rani Ramkunwari.</li><li>Jagdishpur leader (BPSC 2008): not Chandra Shekhar, Tirath Singh or Ram Singh. UPPCS 2024: Kunwar Singh, zamindar of Jagdishpur, led a rebellion ✔.</li></ul></div></section>
+<section class="chapter" id="ch12" data-title="Other Regions and Personalities"><div class="chapter-head"><div class="seal">12</div><h2>Other Regions and Personalities</h2></div><div class="chapter-sub">Assam, Marwar, Bhopal, Indore, Odisha</div><div class="event"><h3>Assam</h3><ul><li><mark class="g">Maniram Dutt Diwan</mark> declared <mark class="g">Kandarpeshwar Singha</mark>, grandson of the last king, as king and planned an armed insurrection.</li><li>He was caught and <mark class="b">hanged</mark> (UPPCS Mains 2007).</li></ul></div><div class="event"><h3>Marwar, Bhopal, Indore</h3><ul><li><mark class="g">Thakur Kushal Singh of Auwa</mark> defeated the joint army of the British and <mark class="g">Jodhpur</mark> (RAS 1993).</li><li><mark class="g">Nawab Fazil Mohammad Khan</mark> of Bhopal led the main movement and gave his life (MPPCS 2019).</li><li><mark class="g">Saadat Ali Khan</mark> fought the British at Indore (MPPCS 2000).</li></ul></div><div class="event"><h3>Mirza Ghalib</h3><ul><li>The poet witnessed the revolt (45th BPSC 2001).</li><li>Born <mark class="b">27 December 1797</mark> at <mark class="g">Agra</mark> (his original residence); died at Delhi on <mark class="b">15 February 1869</mark> (UP Lower Sub 2002).</li></ul></div><div class="trap"><span class="lbl">Source conflict · who stayed out</span><ul><li>BPSC 1995 says Rajasthan and Madhya Pradesh stayed out, yet Ajmer, Neemuch, Auwa, Indore and Bhopal had local risings. Read: the revolt was not all-India; these areas saw only local, minor action.</li></ul></div></section>
+<section class="chapter" id="ch13" data-title="Civilian Participation"><div class="chapter-head"><div class="seal">13</div><h2>Civilian Participation</h2></div><div class="chapter-sub">Awadh and the North-Western Provinces</div><div class="event"><h3>Who joined</h3><ul><li>Widespread civilian involvement, especially in <mark class="g">Awadh</mark> and the <mark class="g">North-Western Provinces</mark>.</li><li>Civilians targeted <mark class="y">moneylenders, zamindars and British institutions</mark> and destroyed <mark class="y">financial records</mark> — deep social grievance.</li><li><mark class="y">Hindu-Muslim cooperation</mark> was visible; nationalist imagery rallied people against the British.</li><li>Official sources record substantial Hindu-Muslim and inter-regional unity, though central leaderships lacked unity.</li></ul></div><div class="event"><h3>Geography</h3><ul><li>Spread over <mark class="g">Oudh, Rohilkhand, Western Bihar</mark>; <mark class="b">South India</mark> largely quiet; <mark class="g">Bengal and Punjab</mark> only marginally affected; Bombay and Madras excluded.</li></ul></div><div class="trap"><span class="lbl">Source conflicts · who did and did not participate</span><ul><li>BPSC 1995 key: <mark class="r">moneylenders and landlords</mark> did not participate — but dispossessed <mark class="g">Awadh zamindars</mark> did; read it as: landlords as a class mostly stayed loyal.</li><li>Agricultural labour and farmers participated; merchants and moneylenders opposed the war for economic reasons.</li><li>IAS 1998: educated middle class <mark class="r">remained neutral</mark>; they saw the revolt as regressive and expected Britain to make India progressive.</li></ul></div></section>
+<section class="chapter" id="ch14" data-title="Suppression of the Revolt"><div class="chapter-head"><div class="seal">14</div><h2>Suppression of the Revolt</h2></div><div class="chapter-sub">British commanders and fates of leaders</div><table><caption>British officers</caption><thead class="red"><tr><th>Officer</th><th>Where / fate</th></tr></thead><tbody><tr><td><mark class='g'>John Nicholson</mark></td><td>Delhi — wounded, died <mark class='b'>23 Sept 1857</mark></td></tr><tr><td><mark class='g'>Willoughby, Hudson</mark></td><td>Delhi</td></tr><tr><td><mark class='g'>Henry Lawrence</mark></td><td>Lucknow — died <mark class='b'>4 July 1857</mark></td></tr><tr><td><mark class='g'>Inglis, Havelock, Outram</mark></td><td>Lucknow; Havelock died Nov 1857</td></tr><tr><td><mark class='g'>Sir Colin Campbell</mark></td><td>Kanpur, Lucknow (21 March 1858), Bareilly</td></tr><tr><td><mark class='g'>Sir Hugh Wheeler</mark></td><td>Kanpur</td></tr><tr><td><mark class='g'>Sir Hugh Rose</mark></td><td>Jhansi, Gwalior</td></tr><tr><td><mark class='g'>Col. Neill</mark></td><td>Banaras, Allahabad; died Sept 1857</td></tr><tr><td><mark class='g'>Wm. Taylor, V. Eyre</mark></td><td>Bihar</td></tr><tr><td><mark class='g'>Hearsey</mark></td><td>Barrackpore commander</td></tr></tbody></table><div class="event"><h3>Aftermath</h3><ul><li><mark class="b">20 September 1857</mark>: Delhi fell; Bahadur Shah exiled; princes executed.</li><li><mark class="b">1859</mark>: Nana Saheb escaped to Nepal; Tantia Tope captured and executed.</li><li>Kunwar Singh, Bakht Khan and Khan Bahadur Khan died; the Begum of Awadh took refuge in Nepal.</li><li>The British imposed <mark class="y">martial law</mark> in North India; ordinary Britishers could punish suspected rebels.</li></ul></div></section>
+<section class="chapter" id="ch15" data-title="Loyal Rulers and Non-Participants"><div class="chapter-head"><div class="seal">15</div><h2>Loyal Rulers and Non-Participants</h2></div><div class="chapter-sub">Why the revolt stayed regional</div><div class="event"><h3>Rulers who helped the British</h3><ul><li><mark class="g">Scindia of Gwalior</mark> — the dynasty that helped most (MPPCS 2010).</li><li><mark class="g">Holkar of Indore</mark>, <mark class="g">Nizam of Hyderabad</mark>, <mark class="g">King of Jodhpur</mark>, <mark class="g">Nawab of Bhopal</mark>.</li><li>Sikh rulers of <mark class="g">Patiala, Nabha, Jind</mark>, other Sikh sardars of Punjab, and the <mark class="g">Maharaja of Kashmir</mark>.</li><li>Ministers <mark class="g">Sir Dinkar Rao</mark> (Gwalior) and <mark class="g">Salar Jung</mark> (Hyderabad) were praised for loyalty.</li><li>Many <mark class="y">educated, westernised Indians</mark> also did not back the revolt (MPPCS 2010).</li></ul></div><div class="event"><h3>Canning's words</h3><ul><li>Rulers were ‘barriers against a high, fast-moving wave of the sea’ — without them the British would have been washed out.</li><li>‘If Scindia joins the rebels, I will pack off tomorrow’ (MPPCS 2010).</li></ul></div></section>
+<section class="chapter" id="ch16" data-title="Causes of Failure"><div class="chapter-head"><div class="seal">16</div><h2>Causes of Failure</h2></div><div class="chapter-sub">Why 1857 did not succeed</div><div class="event"><h3>Failure causes</h3><ul><li><mark class="y">Limited spread</mark> — Western Bihar, Oudh, Rohilkhand; Bombay and Madras excluded.</li><li><mark class="y">Lack of participation</mark> — zamindars, middle class and rulers stayed loyal for economic reasons.</li><li><mark class="y">Weapon disparity</mark> — traditional weapons against Enfield rifles.</li><li><mark class="y">No central leadership</mark> or coordination (BPSC 1996 main cause: lack of common strategy and central organisation).</li><li><mark class="y">No unified ideology</mark>; no modern nationalism — each group fought for its own interest.</li><li><mark class="y">British advantages</mark> — superior resources, the <mark class="y">electric telegraph</mark>, experience, and troops freed after the Crimean War.</li><li>The rebels lacked a clear understanding of colonial rule — <mark class="y">no forward-looking programme, coherent ideology, political perspective or social alternative</mark>.</li><li>They shared only a <mark class="y">common hatred of alien rule</mark>; central leaderships lacked unity despite Hindu-Muslim and inter-regional unity at lower levels.</li><li>Role of traitors; non-cooperation of Sikhs, Punjabis and the educated class (UP Lower Sub 1998).</li></ul></div><div class="ctx"><span class="lbl">Context — A–R and combined keys</span><ul><li>39th BPSC 1994 A–R: the revolt failed to win freedom because Bahadur Shah lacked popular support and major rulers stayed away — R explains A.</li><li>69th BPSC 2023: military superiority + no unified programme + lack of all-section support — all three correct.</li><li>RAS 1996: the British suppressed Rajput states because local rulers did not support the rebels.</li></ul></div></section>
+<section class="chapter" id="ch17" data-title="Consequences of the Revolt"><div class="chapter-head"><div class="seal">17</div><h2>Consequences of the Revolt</h2></div><div class="chapter-sub">1858 onwards</div><div class="event"><h3>Act for Better Government of India, 1858</h3><ul><li><mark class="y">Company rule abolished</mark>; the Crown took direct control.</li><li>A <mark class="y">Secretary of State</mark> for India took over the Court of Directors' powers, assisted by an advisory council of <mark class="b">15</mark>.</li><li>Crown to appoint the <mark class="g">Governor-General</mark> and Governors; an <mark class="y">Indian Civil Service</mark> under the Secretary of State.</li><li>All Company property, treaties and liabilities passed to the Crown.</li><li>The Act is also called the <mark class="y">Act of Administrative Reforms in India</mark> (IAS 2014); regulating Company trade was <mark class="r">not</mark> an object of the Proclamation.</li><li>The Queen became <mark class="y">sovereign</mark> of British India.</li></ul></div><div class="event"><h3>Queen's Proclamation, 1 November 1858</h3><ul><li>Read by <mark class="g">Lord Canning</mark> at an Allahabad durbar; the <mark class="y">most important outcome</mark> of 1857 (IAS 2014; BPSC 2008).</li><li>Promised: no more annexation, no interference in religion, equal protection of law.</li><li>It ended the ‘ruthless, exploitative’ era of the Company; policy of conquest dropped; secularism and religious neutrality; same judicial facilities for all.</li><li>States recognised <mark class="y">British paramountcy</mark>; the era of annexation ended and rulers could adopt heirs.</li><li>The Queen also announced army reorganisation on a policy of <mark class="y">separation and conflict (divide and rule)</mark> (BPSC 2008).</li><li>Canning became the first <mark class="y">Viceroy</mark>; the Queen became sovereign.</li><li>Only the <mark class="r">annexation promise</mark> was kept (UPPCS 1994); states could adopt heirs.</li></ul></div><div class="event"><h3>Army reorganisation</h3><ul><li><mark class="g">Peel Commission</mark> divided the army by caste, religion, race and community (BPSC 2001).</li><li>Europeans rose from <mark class="b">45,000 (1857)</mark> to <mark class="b">65,000 (1863)</mark>; Indians fell from <mark class="b">2,38,000</mark> to <mark class="b">1,40,000</mark>.</li><li>Ratio Europeans:Indians — <mark class="b">1:2</mark> Bengal, <mark class="b">1:3</mark> Madras and Bombay.</li><li>Recruitment shifted to <mark class="g">Gurkhas, Sikhs and Punjabis</mark>; UP and Bihar soldiers were distrusted (BPSC 2008).</li><li><mark class="y">Martial races</mark> doctrine prioritised loyal groups like Punjabis and Gurkhas.</li><li><mark class="b">1861</mark> <mark class="y">Army Amalgamation Scheme</mark> transferred Company troops to Crown service; Indian artillery units largely disbanded.</li><li>Reason for distrust: UP and Bihar soldiers played a major role in the revolt; the Indian Army was held responsible for it.</li></ul></div><div class="event"><h3>Other results</h3><ul><li><mark class="y">ICS Act 1861</mark> limited higher posts to Europeans.</li><li><mark class="y">White Mutiny (1859–61)</mark> — a revolt by European soldiers of the Company who opposed transfer to the Queen's service, mainly over loss of <mark class="y">Batta</mark>.</li><li>The British halted socio-cultural reforms, effectively ending the ‘<mark class="y">White Man's Burden</mark>’ approach.</li><li><mark class="g">Lord Canning</mark> (1856–62): last Governor-General, first Viceroy; Indian High Courts Act <mark class="b">1861</mark> (Bombay, Calcutta, Madras; Letters Patent 1862); Hindu Widow Remarriage Act <mark class="b">1856</mark>.</li></ul></div></section>
+<section class="chapter" id="ch18" data-title="Historians and Nature of the Revolt"><div class="chapter-head"><div class="seal">18</div><h2>Historians and Nature of the Revolt</h2></div><div class="chapter-sub">Mutiny or war of independence?</div><table><caption>Historians' views</caption><thead class="purple"><tr><th>Historian</th><th>View</th></tr></thead><tbody><tr><td><mark class='g'>John Seeley</mark>, <mark class='g'>John Lawrence</mark></td><td><mark class='y'>Selfish Sepoy Mutiny</mark> — no native leadership or popular support</td></tr><tr><td><mark class='g'>R.C. Majumdar</mark></td><td><mark class='y'>‘It is difficult to avoid the conclusion that the so-called First National War of Independence of 1857 is neither First, nor National, nor a war of independence’</mark> — regional and class-based; <i>The Sepoy Mutiny and the Revolt of 1857</i> (<mark class='b'>1957</mark>)</td></tr><tr><td><mark class='g'>Benjamin Disraeli</mark></td><td><mark class='y'>National revolt</mark> rooted in deep mistrust, acknowledging underlying tensions</td></tr><tr><td><mark class='g'>V.D. Savarkar</mark></td><td><mark class='y'>First War of Independence</mark>, planned and organised (<i>The Indian War of Independence 1857</i>)</td></tr><tr><td><mark class='g'>Outram, W. Taylor</mark></td><td>Hindu-Muslim conspiracy; Outram: a <mark class='y'>Muslim conspiracy</mark> using Hindu grievances</td></tr><tr><td><mark class='g'>T.R. Holmes</mark></td><td>Conflict between civilization and barbarism</td></tr><tr><td><mark class='g'>S.N. Sen</mark></td><td><i>Eighteen Fifty-Seven</i> (<mark class='b'>1957</mark>); official historian; first Director, National Archives</td></tr><tr><td><mark class='g'>Sir Syed Ahmad Khan</mark></td><td><i>Asbab-e-Baghawat-e-Hind</i> — written 1858, published <mark class='b'>1859</mark></td></tr></tbody></table><div class="event"><h3>Facts around the debate</h3><ul><li>Savarkar was the <mark class="y">first</mark> to call it the First War of Independence, a well-planned revolt (UPPCS Mains 2015; 70th BPSC Re 2024) — not Tilak, Majumdar, Naoroji, V.A. Smith or P.E. Roberts.</li><li>Sen was commissioned by the Indian Government to write the history of 1857 (UPPCS 2010).</li><li>Called the <mark class="y">Indian Mutiny</mark> in England and the <mark class="y">First War of Independence</mark> in India.</li><li>Majumdar was appointed by the Government to write the history but disagreed with the committee, rejected it and published independently; he later joined the Board of Editors for the history of the freedom movement and left again.</li><li>Majumdar's reason: a large part of the country was unaffected and many sections took no part.</li><li>Majumdar and Sen: Indian nationalism in the mid-19th century was <mark class="y">embryonic</mark> (MPPSC 2020).</li><li>Sir Syed was the <mark class="y">first Indian to write in an Indian language</mark> (Urdu) on the causes of 1857; translated as <i>The Causes of the Indian Revolt</i>.</li><li>UPPCS Mains 2010: the revolt dealt a <mark class="y">death blow</mark> to Company rule.</li></ul></div></section>
+<section class="chapter" id="ch19" data-title="Other Names and Offices"><div class="chapter-head"><div class="seal">19</div><h2>Other Names and Offices</h2></div><div class="chapter-sub">Persons tied to the period</div><div class="event"><h3>Governing figures</h3><ul><li><mark class="g">Lord Canning</mark> (GG 1856–62) — Governor-General during the revolt (UPPCS 2012; Uttarakhand PCS 2016; BPSC 2015; IAS 2006).</li><li><mark class="g">Viscount Palmerston</mark> — British PM <mark class="b">1855–58</mark> and <mark class="b">1859–65</mark> (UPPCS 1991).</li><li><mark class="g">William Howard Russell</mark> — Irish reporter of The Times, sent to India to report on the 1857 mutiny.</li><li>His report: nobody in North India looked at the white man's car with a friendly view (MPPCS 2020).</li><li><mark class="g">Sir John Bennet Hearsey</mark> — commanding officer at Barrackpore.</li></ul></div></section>
+</div><section class="master-section" id="master-table"><div class="master-inner"><div class="master-eyebrow">BPSC Prelims · Final Revision</div><h2>Master Table — Important Dates (1806–1861)</h2><div class="master-table-wrap"><table class="master-table"><thead><tr><th>Date</th><th>Event</th><th>Why it matters</th></tr></thead><tbody><tr><td>1797</td><td>Ghalib born (Agra)</td><td></td></tr><tr><td>1798</td><td>Subsidiary Alliance</td><td></td></tr><tr><td>1806</td><td>Vellore Mutiny</td><td>pre-1857 sepoy revolt</td></tr><tr><td>1814</td><td>Tatya Tope born (Yeola)</td><td></td></tr><tr><td>1816</td><td>Bareilly Rising</td><td></td></tr><tr><td>1824</td><td>Barrackpore Mutiny</td><td></td></tr><tr><td>1829</td><td>Sati abolished</td><td></td></tr><tr><td>1831–32</td><td>Kol Insurrection</td><td>tribal</td></tr><tr><td>1838–42</td><td>Afghan War</td><td>British prestige hit</td></tr><tr><td>1843</td><td>Sindh annexed by Napier</td><td></td></tr><tr><td>1845–49</td><td>Punjab Wars</td><td></td></tr><tr><td>1848</td><td>Satara annexed</td><td>Doctrine of Lapse</td></tr><tr><td>1849</td><td>Jaitpur, Sambalpur annexed</td><td></td></tr><tr><td>1852</td><td>Udaipur annexed</td><td></td></tr><tr><td>1853</td><td>Gangadhar Rao dies; Jhansi in Lapse list</td><td></td></tr><tr><td>1854</td><td>Jhansi, Nagpur annexed</td><td></td></tr><tr><td>1854–56</td><td>Crimean War</td><td></td></tr><tr><td>1855–56</td><td>Santhal Rising</td><td></td></tr><tr><td>1855–58, 1859–65</td><td>Palmerston PM</td><td></td></tr><tr><td>1856</td><td>Awadh annexed; GSE Act; Widow Remarriage Act</td><td>maladministration</td></tr><tr><td>Dec 1856</td><td>Enfield rifle decided</td><td>Dum Dum, Ambala, Sialkot</td></tr><tr><td>Jan 1857</td><td>Cartridge-fat rumours</td><td></td></tr><tr><td>Feb 1857</td><td>Berhampore refusal</td><td>19th NI</td></tr><tr><td>29 Mar 1857</td><td>Barrackpore — Mangal Pandey</td><td>34th BNI</td></tr><tr><td>8 Apr 1857</td><td>Mangal Pandey executed</td><td></td></tr><tr><td>9 May 1857</td><td>85 troopers jailed at Meerut</td><td></td></tr><tr><td>10 May 1857</td><td>Meerut revolt</td><td>start</td></tr><tr><td>11–12 May 1857</td><td>Bahadur Shah proclaimed; Delhi captured</td><td></td></tr><tr><td>May 1857</td><td>Battle of Shamli</td><td>Imdadullah</td></tr><tr><td>30 May 1857</td><td>Lucknow revolt</td><td>Hazrat Mahal</td></tr><tr><td>4 Jun 1857</td><td>Jhansi revolt</td><td></td></tr><tr><td>5–6 Jun 1857</td><td>Nana Saheb at Kanpur</td><td>Peshwa; 30 June per Majumdar</td></tr><tr><td>2–4 Jul 1857</td><td>Henry Lawrence wounded, dies</td><td></td></tr><tr><td>15 Jul 1857–20 Jan 1858</td><td>Jagdishpur centre in Bihar</td><td></td></tr><tr><td>25 Jul 1857</td><td>Danapur revolt; Arrah taken</td><td>Kunwar Singh</td></tr><tr><td>Aug 1857</td><td>Eyre relieves Arrah</td><td></td></tr><tr><td>14 Sep 1857</td><td>Nicholson wounded at Delhi</td><td></td></tr><tr><td>20 Sep 1857</td><td>Delhi retaken</td><td></td></tr><tr><td>23 Sep 1857</td><td>Nicholson dies</td><td></td></tr><tr><td>Nov 1857</td><td>Havelock dies</td><td></td></tr><tr><td>Dec 1857</td><td>Kunwar Singh at Lucknow</td><td></td></tr><tr><td>21 Mar 1858</td><td>Lucknow retaken</td><td>Campbell, Gurkhas</td></tr><tr><td>Mar 1858</td><td>Kunwar Singh occupies Azamgarh</td><td></td></tr><tr><td>23–26 Apr 1858</td><td>Kunwar Singh wins and dies</td><td></td></tr><tr><td>17/18 Jun 1858</td><td>Rani Lakshmi Bai dies</td><td>Gwalior</td></tr><tr><td>1 Nov 1858</td><td>Queen's Proclamation</td><td>Canning, Allahabad</td></tr><tr><td>7 Apr 1859</td><td>Tatya Tope captured</td><td></td></tr><tr><td>15 Apr 1859</td><td>Tatya's verdict</td><td></td></tr><tr><td>18 Apr 1859</td><td>Tatya hanged</td><td>Shivpuri</td></tr><tr><td>Oct 1859</td><td>Amar Singh in Nepal Terai</td><td></td></tr><tr><td>1859</td><td>Nana Saheb to Nepal</td><td></td></tr><tr><td>1859–61</td><td>White Mutiny</td><td></td></tr><tr><td>1861</td><td>High Courts Act; ICS Act; Army Amalgamation</td><td></td></tr><tr><td>1862</td><td>Letters Patent — High Courts formed</td><td></td></tr><tr><td>1863</td><td>European troops 65,000</td><td></td></tr><tr><td>1869</td><td>Ghalib dies (15 Feb)</td><td></td></tr><tr><td>1879</td><td>Hazrat Mahal dies in Nepal</td><td></td></tr><tr><td>1957</td><td>Majumdar and Sen books</td><td></td></tr></tbody></table></div></div></section><div class="footer">Compiled from theory notes and Ghatnachakra PYQ explanations</div></div>
+		<script>
+			const chapters = document.querySelectorAll(".chapter");
+			const toc = document.getElementById("toc");
+			chapters.forEach((ch, i) => {
+				const a = document.createElement("a");
+				a.href = "#" + ch.id;
+				a.innerHTML =
+					'<span class="num">' +
+					String(i + 1).padStart(2, "0") +
+					"</span><span>" +
+					ch.dataset.title +
+					"</span>";
+				a.dataset.target = ch.id;
+				toc.appendChild(a);
+			});
+
+			const links = toc.querySelectorAll("a");
+			const observer = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							links.forEach((l) => l.classList.remove("active"));
+							const active = toc.querySelector(
+								'a[data-target="' + entry.target.id + '"]',
+							);
+							if (active) active.classList.add("active");
+						}
+					});
+				},
+				{ rootMargin: "-10% 0px -75% 0px", threshold: 0 },
+			);
+			chapters.forEach((ch) => observer.observe(ch));
+
+			const menuBtn = document.getElementById("menu-btn");
+			const sidebar = document.getElementById("sidebar");
+			menuBtn.addEventListener("click", () =>
+				sidebar.classList.toggle("open"),
+			);
+			links.forEach((l) =>
+				l.addEventListener("click", () =>
+					sidebar.classList.remove("open"),
+				),
+			);
+		</script>
+	</body>
+</html>
